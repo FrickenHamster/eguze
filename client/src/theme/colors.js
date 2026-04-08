@@ -1,0 +1,7 @@
+export const COLORS = {
+  PANEL_BACKGROUND: 0x1e3231,
+  BUTTON: 0x485665,
+  SLIDER: 0x8e7c93,
+  BOBO: 0xd0a5c0,
+  MEOW: 0xf6c0d0,
+};

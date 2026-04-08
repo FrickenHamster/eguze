@@ -1,0 +1,43 @@
+{
+  "name": "eguze-server",
+  "version": "1.0.0",
+  "main": "index.js",
+  "author": "Alex Yan <frickenhamster@gmail.com>",
+  "license": "MIT",
+  "dependencies": {
+    "@babel/core": "^7.24.4",
+    "@babel/preset-env": "^7.24.4",
+    "babel-loader": "^9.1.3",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "humps": "^2.0.1",
+    "morgan": "^1.10.0",
+    "nodemon-webpack-plugin": "^4.8.2",
+    "webpack": "^5.91.0",
+    "webpack-node-externals": "^3.0.0",
+    "ws": "^8.18.0"
+  },
+  "scripts": {
+    "dev": "webpack --config webpackDev.config.js --watch",
+    "local": "webpack --config webpack.local.config.js --watch",
+    "build.prod": "webpack --config webpack.prod.config.js",
+    "run.prod": "node dist/bundle.js",
+    "lint": "eslint ./**/*.js",
+    "lint.fix": "eslint ./**/*.js --fix"
+  },
+  "devDependencies": {
+    "@babel/eslint-parser": "^7.24.1",
+    "cross-env": "^7.0.3",
+    "eslint": "^8.48.0",
+    "eslint-config-prettier": "^9.1.0",
+    "eslint-plugin-prettier": "^5.1.3",
+    "prettier": "^3.0.3",
+    "webpack-cli": "^5.1.4"
+  },
+  "imports": {
+    "#config": "./src/config/index.js",
+    "#config/*": "./src/config/*.js",
+    "#net/*": "./src/net/*.js",
+    "#net": "./src/net/index.js"
+  }
+}

@@ -1,0 +1,756 @@
+{
+  "version": "0.0.1",
+  "data": [
+    {
+      "id": 0,
+      "name": "Cannon",
+      "type": "cannon",
+      "damage": 40,
+      "attackDuration": 16,
+      "attackFrame": 10,
+      "codes": ["a", "b", "c", "*"],
+      "toolTipText": "Shoot a powerful blast",
+      "animationKey": "cannon"
+    },
+    {
+      "id": 1,
+      "name": "Big Cannon",
+      "type": "cannon",
+      "damage": 60,
+      "attackDuration": 16,
+      "attackFrame": 10,
+      "codes": ["b", "d", "f", "*"],
+      "toolTipText": "Shoot a powerful blast",
+      "animationKey": "cannon",
+      "rank": 1
+    },
+    {
+      "id": 2,
+      "name": "Mega Cannon",
+      "type": "cannon",
+      "damage": 90,
+      "attackDuration": 16,
+      "attackFrame": 10,
+      "codes": ["m", "p"],
+      "toolTipText": "Shoot a powerful blast",
+      "animationKey": "cannon",
+      "rank": 2
+    },
+    {
+      "id": 10,
+      "name": "ShotGun",
+      "type": "hitscan",
+      "hitPattern": "shotgun",
+      "damage": 30,
+      "attackDuration": 8,
+      "attackFrame": 2,
+      "codes": ["a", "b", "s", "*"],
+      "toolTipText": "Hits target and tile behind",
+      "animationKey": "psa15Pistol",
+      "detailSpriteKey": "shotgun-chip"
+    },
+    {
+      "id": 11,
+      "name": "V Gun",
+      "type": "hitscan",
+      "hitPattern": "v",
+      "damage": 30,
+      "attackDuration": 8,
+      "attackFrame": 2,
+      "codes": ["b", "d", "v", "*"],
+      "toolTipText": "Hits target and 2 squares diagonally behind",
+      "animationKey": "psa15Pistol"
+    },
+    {
+      "id": 12,
+      "name": "Cluster Shot",
+      "type": "hitscan",
+      "hitPattern": "spreader",
+      "damage": 30,
+      "attackDuration": 8,
+      "attackFrame": 2,
+      "codes": ["c", "e", "g", "*"],
+      "toolTipText": "Hits target all tiles around",
+      "animationKey": "psa15Pistol"
+    },
+    {
+      "id": 20,
+      "name": "Grenade",
+      "type": "bomb",
+      "bulletBaseId": 3,
+      "damage": 60,
+      "attackDuration": 15,
+      "attackFrame": 5,
+      "codes": ["a", "b", "g", "*"],
+      "toolTipText": "Throw a bomb 3 tiles ahead"
+    },
+    {
+      "id": 21,
+      "name": "Cross Grenade",
+      "type": "bomb",
+      "bulletBaseId": 30,
+      "damage": 60,
+      "attackDuration": 15,
+      "attackFrame": 5,
+      "codes": ["c", "g", "r", "*"],
+      "toolTipText": "Throw a bomb 3 tiles ahead",
+      "rank": 1
+    },
+    {
+      "id": 22,
+      "name": "Lava Grenade",
+      "type": "bomb",
+      "bulletBaseId": 3,
+      "damage": 60,
+      "hitPattern": "cross",
+      "tileEffects": [{
+        "type": "typeChange",
+        "tileType": 5
+      }],
+      "attackDuration": 15,
+      "attackFrame": 5,
+      "codes": ["f", "l"],
+      "toolTipText": "Throw a bomb 3 tiles ahead",
+      "rank": 2
+    },
+    {
+      "id": 23,
+      "name": "Ice Grenade",
+      "type": "bomb",
+      "bulletBaseId": 3,
+      "damage": 60,
+      "hitPattern": "cross",
+      "tileEffects": [{
+        "type": "typeChange",
+        "tileType": 4
+      }],
+      "attackDuration": 15,
+      "attackFrame": 5,
+      "codes": ["i", "n"],
+      "toolTipText": "Throw a bomb 3 tiles ahead",
+      "rank": 2
+    },
+    {
+      "id": 30,
+      "name": "Boomer",
+      "type": "boomer",
+      "damage": 60,
+      "attackDuration": 1,
+      "attackFrame": 1,
+      "codes": ["b", "o", "r", "*"],
+      "toolTipText": "Throw a boomerang that hits the outside",
+      "rank": 1
+    },
+    {
+      "id": 31,
+      "name": "Boomer 2",
+      "type": "boomer",
+      "damage": 90,
+      "attackDuration": 1,
+      "attackFrame": 1,
+      "codes": ["b", "z"],
+      "toolTipText": "Throw a boomerang that hits the outside",
+      "rank": 2
+    },
+    {
+      "id": 40,
+      "name": "Shockwave",
+      "type": "shockwave",
+      "damage": 50,
+      "attackDuration": 14,
+      "attackFrame": 6,
+      "codes": ["a", "s", "w", "*"],
+      "toolTipText": "Send a shockwave through the ground",
+      "animationKey": "battering-ram"
+    },
+    {
+      "id": 41,
+      "name": "Shockwave 2",
+      "type": "shockwave",
+      "damage": 70,
+      "moveDelay": 6,
+      "attackDuration": 14,
+      "attackFrame": 6,
+      "codes": ["s", "w", "*"],
+      "toolTipText": "Send a shockwave through the ground",
+      "rank": 1,
+      "animationKey": "battering-ram"
+    },
+    {
+      "id": 50,
+      "name": "Zapring",
+      "type": "bullet",
+      "damage": 30,
+      "attackDuration": 8,
+      "attackFrame": 2,
+      "effects": [
+        {
+          "type": "stun",
+          "duration": 20
+        }
+      ],
+      "stunDuration": 20,
+      "codes": ["a", "e", "z", "*"],
+      "toolTipText": "Shoot a projectile that stuns"
+    },
+    {
+      "id": 51,
+      "name": "Zapring 2",
+      "type": "bullet",
+      "damage": 50,
+      "attackDuration": 8,
+      "attackFrame": 2,
+      "effects": [
+        {
+          "type": "stun",
+          "duration": 20
+        }
+      ],
+      "codes": ["e", "z", "*"],
+      "toolTipText": "Shoot a projectile that stuns",
+      "rank": 1
+    },
+    {
+      "id": 52,
+      "name": "Zapring 3",
+      "type": "bullet",
+      "damage": 100,
+      "attackDuration": 8,
+      "attackFrame": 2,
+      "effects": [
+        {
+          "type": "stun",
+          "duration": 30
+        }
+      ],
+      "codes": ["z"],
+      "toolTipText": "Shoot a projectile that stuns",
+      "rank": 4
+    },
+    {
+      "id": 60,
+      "name": "Air Shot",
+      "type": "hitscan",
+      "damage": 10,
+      "attackDuration": 8,
+      "attackFrame": 2,
+      "effects": [
+        {
+          "type": "push"
+        }
+      ],
+      "codes": ["a", "p", "*"],
+      "toolTipText": "Push enemy back",
+      "rank": 1
+    },
+    {
+      "id": 70,
+      "name": "Tornado",
+      "type": "tornado",
+      "damage": 10,
+      "attackDuration": 8,
+      "attackFrame": 2,
+      "offsetX": 2,
+      "codes": ["t", "w"],
+      "toolTipText": "Tornado hits 4 times",
+      "rank": 2
+    },
+    {
+      "id": 71,
+      "name": "Tropic Storm",
+      "type": "tornado",
+      "damage": 15,
+      "attackDuration": 8,
+      "attackFrame": 2,
+      "offsetX": 2,
+      "codes": ["s", "t"],
+      "toolTipText": "Tornado hits 4 times",
+      "rank": 3
+    },
+    {
+      "id": 71,
+      "name": "Cat 5 Hurricane",
+      "type": "tornado",
+      "damage": 20,
+      "attackDuration": 8,
+      "attackFrame": 2,
+      "offsetX": 2,
+      "codes": ["h"],
+      "toolTipText": "Tornado hits 4 times",
+      "rank": 4
+    },
+    {
+      "id": 80,
+      "name": "Flamethrower",
+      "type": "flamethrower",
+      "damage": 40,
+      "codes": ["f", "t"],
+      "toolTipText": "Shoot piercing fire 3 tiles forward",
+      "rank": 2
+    },
+    {
+      "id": 81,
+      "name": "Inferno Blaster",
+      "type": "flamethrower",
+      "damage": 60,
+      "codes": ["i", "f"],
+      "toolTipText": "Shoot piercing fire 3 tiles forward",
+      "rank": 3
+    },
+    {
+      "id": 82,
+      "name": "Bobo Fart",
+      "type": "flamethrower",
+      "damage": 80,
+      "codes": ["b"],
+      "toolTipText": "Shoot piercing fire 3 tiles forward",
+      "rank": 3
+    },
+    {
+      "id": 90,
+      "name": "Minigun",
+      "type": "minigun",
+      "damage": 10,
+      "codes": ["g", "m"],
+      "toolTipText": "Rapidly shoot 5 shots",
+      "rank": 2
+    },
+    {
+      "id": 91,
+      "name": "Vulcan Gun",
+      "type": "minigun",
+      "damage": 15,
+      "codes": ["v"],
+      "toolTipText": "Rapidly shoot 5 shots",
+      "rank": 3
+    },
+    {
+      "id": 93,
+      "name": "Super Minigun",
+      "type": "minigun",
+      "damage": 20,
+      "codes": ["s"],
+      "toolTipText": "Rapidly shoot 5 shots",
+      "rank": 4
+    },
+    {
+      "id": 200,
+      "name": "Foam Gun",
+      "type": "hitscan",
+      "damage": 50,
+      "hitPattern": "shotgun",
+      "element": "water",
+      "attackDuration": 8,
+      "attackFrame": 2,
+      "codes": ["f", "w"],
+      "rank": 1,
+      "toolTipText": "Hits target and tile behind with water attack"
+    },
+    {
+      "id": 201,
+      "name": "Foam VGun",
+      "type": "hitscan",
+      "damage": 70,
+      "hitPattern": "v",
+      "element": "water",
+      "attackDuration": 8,
+      "attackFrame": 2,
+      "codes": ["v"],
+      "rank": 1,
+      "toolTipText": "Hits target and v behind with water attack"
+    },
+    {
+      "id": 210,
+      "name": "Dragon Shot",
+      "type": "hitscan",
+      "damage": 50,
+      "hitPattern": "shotgun",
+      "element": "fire",
+      "attackDuration": 8,
+      "attackFrame": 2,
+      "codes": ["d", "f", "*"],
+      "rank": 1,
+      "toolTipText": "Hits target and tile behind with fire attack",
+      "animationKey": "psa15Pistol"
+    },
+    {
+      "id": 220,
+      "name": "Laser",
+      "type": "laser",
+      "damage": 50,
+      "attackDuration": 22,
+      "attackFrame": 14,
+      "codes": ["l", "r"],
+      "rank": 2,
+      "toolTipText": "Hits all targets in a row"
+    },
+    {
+      "id": 221,
+      "name": "Alpha Laser",
+      "type": "laser",
+      "damage": 80,
+      "attackDuration": 22,
+      "attackFrame": 14,
+      "codes": ["a"],
+      "rank": 3,
+      "toolTipText": "Hits all targets in a row"
+    },
+    {
+      "id": 222,
+      "name": "Omega Laser",
+      "type": "laser",
+      "damage": 120,
+      "attackDuration": 22,
+      "attackFrame": 14,
+      "codes": ["o"],
+      "rank": 3,
+      "toolTipText": "Hits all targets in a row"
+    },
+    {
+      "id": 250,
+      "name": "Shock Blast",
+      "type": "blast",
+      "hitPattern": "cone",
+      "attackDuration": 20,
+      "attackFrame": 5,
+      "attackFrame2": 10,
+      "damage": 60,
+      "codes": ["b", "s"],
+      "rank": 1,
+      "toolTipText": "Fires a shock in a cone"
+    },
+    {
+      "id": 255,
+      "name": "Ice Blast",
+      "type": "blast",
+      "hitPattern": "cone",
+      "attackDuration": 20,
+      "attackFrame": 5,
+      "attackFrame2": 10,
+      "damage": 100,
+      "tileEffects": [{
+        "type": "typeChange",
+        "tileType": 4
+      }],
+      "codes": ["i"],
+      "rank": 2,
+      "toolTipText": "Fires ice in a cone"
+    },
+    {
+      "id": 256,
+      "name": "Fire Blast",
+      "type": "blast",
+      "hitPattern": "cone",
+      "attackDuration": 20,
+      "attackFrame": 5,
+      "attackFrame2": 10,
+      "damage": 10,
+      "tileEffects": [{
+        "type": "typeChange",
+        "tileType": 5
+      }],
+      "codes": ["f"],
+      "rank": 2,
+      "toolTipText": "Fires fire in a cone"
+    },
+    {
+      "id": 257,
+      "name": "Spore Blast",
+      "type": "blast",
+      "hitPattern": "cone",
+      "attackDuration": 20,
+      "attackFrame": 5,
+      "attackFrame2": 10,
+      "damage": 10,
+      "tileEffects": [{
+        "type": "typeChange",
+        "tileType": 3
+      }],
+      "codes": ["p"],
+      "rank": 2,
+      "toolTipText": "Fires green in a cone"
+    },
+    {
+      "id": 300,
+      "name": "Snare",
+      "type": "snare",
+      "damage": 20,
+      "attackDuration": 10,
+      "attackFrame": 5,
+      "codes": ["a", "n", "s", "*"]
+    },
+    {
+      "id": 301,
+      "name": "Stun Snare",
+      "type": "snare",
+      "damage": 20,
+      "attackDuration": 10,
+      "attackFrame": 5,
+      "codes": ["n", "t", "*"],
+      "effects": [
+        {
+          "type": "stun",
+          "duration": 20
+        }
+      ]
+    },
+    {
+      "id": 400,
+      "name": "Heal 10",
+      "type": "heal",
+      "heal": 10,
+      "attackDuration": 1,
+      "codes": ["a", "b", "c", "h", "*"]
+    },
+    {
+      "id": 401,
+      "name": "Heal 30",
+      "type": "heal",
+      "heal": 30,
+      "attackDuration": 1,
+      "codes": ["h", "r", "*"],
+      "rank": 1
+    },
+    {
+      "id": 402,
+      "name": "Heal 50",
+      "type": "heal",
+      "heal": 50,
+      "attackDuration": 1,
+      "codes": ["h"],
+      "rank": 2
+    },
+    {
+      "id": 500,
+      "name": "Crack",
+      "type": "tile",
+      "area": "frontOne",
+      "tileType": 1,
+      "attackDuration": 1,
+      "codes": ["c", "k", "r", "*"]
+    },
+    {
+      "id": 501,
+      "name": "Break",
+      "type": "tile",
+      "area": "frontOne",
+      "tileType": 2,
+      "attackDuration": 1,
+      "codes": ["b", "k", "*"]
+    },
+    {
+      "id": 510,
+      "name": "Grass Stage",
+      "dim": true,
+      "type": "tile",
+      "area": "all",
+      "tileType": 3,
+      "attackDuration": 1,
+      "codes": ["g"],
+      "rank": 3
+    },
+    {
+      "id": 511,
+      "name": "Lava Stage",
+      "dim": true,
+      "type": "tile",
+      "area": "all",
+      "tileType": 5,
+      "attackDuration": 1,
+      "codes": ["l"],
+      "rank": 3
+    },
+    {
+      "id": 512,
+      "name": "Ice Stage",
+      "type": "tile",
+      "area": "all",
+      "tileType": 4,
+      "attackDuration": 1,
+      "codes": ["i"],
+      "rank": 3
+    },
+    {
+      "id": 520,
+      "name": "Fix Base",
+      "dim": true,
+      "type": "tile",
+      "area": "selfTeam",
+      "tileType": 0,
+      "attackDuration": 1,
+      "codes": ["f"],
+      "rank": 3
+    },
+    {
+      "id": 521,
+      "name": "EarthQuake",
+      "dim": true,
+      "type": "tile",
+      "area": "all",
+      "tileType": 1,
+      "attackDuration": 1,
+      "codes": ["e"],
+      "rank": 3
+    },
+    {
+      "id": 550,
+      "name": "Area Steal",
+      "type": "areaSteal",
+      "attackDuration": 6,
+      "attackFrame": 1,
+      "damage": 10,
+      "codes": ["a", "s", "t", "*"],
+      "dim": true
+    },
+    {
+      "id": 600,
+      "name": "Rock Cube",
+      "type": "widget",
+      "dim": true,
+      "widgetBaseId": 0,
+      "attackDuration": 6,
+      "attackFrame": 1,
+      "codes": ["c", "r", "*"],
+      "health": 100
+    },
+    {
+      "id": 601,
+      "name": "Sunken C.",
+      "type": "widget",
+      "dim": true,
+      "widgetBaseId": 1,
+      "attackDuration": 6,
+      "attackFrame": 1,
+      "damage": 40,
+      "codes": ["c", "s"],
+      "health": 40,
+      "rank": 2
+    },
+    {
+      "id": 602,
+      "name": "Tree of life",
+      "type": "widget",
+      "dim": true,
+      "widgetBaseId": 2,
+      "attackDuration": 6,
+      "attackFrame": 1,
+      "heal": 20,
+      "codes": ["l"],
+      "health": 60,
+      "rank": 3
+    },
+    {
+      "id": 610,
+      "name": "Time Bomb",
+      "type": "widget",
+      "dim": true,
+      "widgetBaseId": 20,
+      "location": "randomEnemyFront",
+      "attackDuration": 6,
+      "attackFrame": 1,
+      "damage": 100,
+      "codes": ["b", "t", "*"],
+      "health": 40,
+      "rank": 1
+    },
+    {
+      "id": 611,
+      "name": "Stun Bomb",
+      "type": "widget",
+      "dim": true,
+      "widgetBaseId": 20,
+      "location": "randomEnemyFront",
+      "attackDuration": 6,
+      "attackFrame": 1,
+      "damage": 30,
+      "codes": ["s", "*"],
+      "health": 40,
+      "effects": [
+        {
+          "type": "stun",
+          "duration": 20
+        }
+      ],
+      "rank": 1
+    },
+    {
+      "id": 1000,
+      "name": "Sword",
+      "type": "sword",
+      "hitPattern": "sword",
+      "damage": 80,
+      "attackDuration": 10,
+      "attackFrame": 5,
+      "codes": ["a", "b", "s", "*"],
+      "animationKey": "sword"
+    },
+    {
+      "id": 1100,
+      "name": "Spear",
+      "type": "sword",
+      "hitPattern": "longSword",
+      "damage": 80,
+      "attackDuration": 10,
+      "attackFrame": 5,
+      "attackWidth": 2,
+      "codes": ["p", "s", "*"],
+      "animationKey": "spear"
+    },
+    {
+      "id": 1200,
+      "name": "Nodachi",
+      "type": "sword",
+      "hitPattern": "wideSword",
+      "damage": 80,
+      "attackDuration": 10,
+      "attackFrame": 5,
+      "codes": ["n", "s", "*"],
+      "animationKey": "sword"
+    },
+    {
+      "id": 1400,
+      "name": "S. Hammer",
+      "hitPattern": "sword",
+      "type": "sword",
+      "damage": 100,
+      "attackDuration": 15,
+      "attackFrame": 8,
+      "breaking": true,
+      "codes": ["h", "s", "*"],
+      "rank": 1
+    },
+    {
+      "id": 1401,
+      "name": "Hero Sword",
+      "type": "sword",
+      "hitPattern": "wideSword",
+      "damage": 200,
+      "attackDuration": 12,
+      "attackFrame": 6,
+      "piercing": true,
+      "codes": ["h"],
+      "rank": 4,
+      "animationKey": "sword",
+      "toolTipText": "The legendary hero's sword"
+    },
+    {
+      "id": 1402,
+      "name": "Muramasa",
+      "type": "sword",
+      "hitPattern": "longSword",
+      "damage": 250,
+      "attackDuration": 15,
+      "attackFrame": 7,
+      "effects": [
+        {
+          "type": "recoil",
+          "damage": 50
+        }
+      ],
+      "codes": ["m"],
+      "rank": 4,
+      "animationKey": "sword",
+      "toolTipText": "Ultimate sword with deadly recoil"
+    }
+  ]
+}

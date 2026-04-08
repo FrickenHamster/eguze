@@ -1,0 +1,11 @@
+{
+  "servingPort": 2648,
+  "servingHost": "http://localhost",
+  "serverHost": "ws://localhost:7678",
+  "statsLocation": "http://localhost:2654/stats",
+  "mockKuma": false,
+  "logNet": true,
+  "autoWait": true,
+  "logTick": false,
+  "autoConnect": false
+}

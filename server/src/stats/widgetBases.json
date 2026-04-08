@@ -1,0 +1,50 @@
+{
+  "version": "0.0.1",
+  "data": [
+    {
+      "id": 0,
+      "name": "Rock Cube",
+      "type": "cube",
+      "sprite": "rock-cube",
+      "neutral": true,
+      "blocking": true
+    },
+    {
+      "id": 1,
+      "name": "Sunken Colony",
+      "type": "sunken",
+      "sprite": "sunken-colony"
+    },
+    {
+      "id": 2,
+      "name": "Tree Of Life",
+      "type": "treeOfLife",
+      "sprite": "tree-of-life"
+    },
+    {
+      "id": 20,
+      "name": "Time Bomb",
+      "type": "timeBomb",
+      "sprite": "timebomb"
+    },
+    {
+      "id": 100,
+      "name": "Boss Cube",
+      "type": "cube",
+      "sprite": "rock-cube"
+    },
+    {
+      "id": 110,
+      "name": "Heal Totem",
+      "type": "healTotem",
+      "sprite": "rock-cube"
+    },
+    {
+      "id": 120,
+      "name": "Castle Walls",
+      "type": "revivingWall",
+      "sprite": "rock-cube"
+    }
+  ]
+}
+

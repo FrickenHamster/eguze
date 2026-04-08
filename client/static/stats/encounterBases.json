@@ -1,0 +1,338 @@
+{
+  "version": "0.0.1",
+  "data": [
+    {
+      "id": 0,
+      "type": "template",
+      "viruses": [
+        {
+          "tag": "met",
+          "gridX": 3,
+          "gridY": 0,
+          "pivot": true
+        },
+        {
+          "tag": "met",
+          "gridX": 4,
+          "gridY": 1
+        },
+        {
+          "tag": "met",
+          "gridX": 5,
+          "gridY": 2
+        }
+      ]
+    },
+    {
+      "id": 1,
+      "type": "template",
+      "viruses": [
+        {
+          "tag": "met",
+          "gridX": 3,
+          "gridY": 0
+        },
+        {
+          "tag": "bunny",
+          "gridX": 4,
+          "gridY": 1
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "type": "template",
+      "viruses": [
+        {
+          "tag": "flak",
+          "gridX": 5,
+          "gridY": 0
+        },{
+          "tag": "met",
+          "gridX": 4,
+          "gridY": 1
+        }
+      ]
+    },
+    {
+      "id": 300,
+      "type": "template",
+      "viruses": [
+        {
+          "tag": "flak",
+          "gridX": 5,
+          "gridY": 0
+        },
+        {
+          "tag": "flak",
+          "gridX": 4,
+          "gridY": 1
+        },
+        {
+          "tag": "met",
+          "gridX": 3,
+          "gridY": 2
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "viruses": [
+        {
+          "virusBaseId": 20,
+          "gridX": 5,
+          "gridY": 0
+        },{
+          "virusBaseId": 20,
+          "gridX": 4,
+          "gridY": 1
+        }
+      ]
+    },
+    {
+      "id": 301,
+      "type": "template",
+      "viruses": [
+        {
+          "tag": "flak",
+          "gridX": 5,
+          "gridY": 0
+        },{
+          "tag": "flak",
+          "gridX": 4,
+          "gridY": 1
+        },{
+          "tag": "flak",
+          "gridX": 3,
+          "gridY": 2
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "viruses": [
+        {
+          "virusBaseId": 30,
+          "gridX": 5,
+          "gridY": 0
+        },
+        {
+          "virusBaseId": 10,
+          "gridX": 4,
+          "gridY": 1
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "type": "template",
+      "viruses": [
+        {
+          "tag": "bunny",
+          "gridX": 5,
+          "gridY": 0
+        },
+        {
+          "tag": "bunny",
+          "gridX": 4,
+          "gridY": 1
+        }
+      ]
+    },
+    {
+      "id": 30,
+      "type": "template",
+      "viruses": [
+        {
+          "tag": "seekerCat",
+          "gridX": 5,
+          "gridY": 0
+        },
+        {
+          "tag": "spikey",
+          "gridX": 4,
+          "gridY": 1
+        }
+      ]
+    },
+
+    {
+      "id": 50,
+      "type": "template",
+      "viruses": [
+        {
+          "tag": "shrimpy",
+          "gridX": 3,
+          "gridY": 0
+        },
+        {
+          "tag": "shrimpy",
+          "gridX": 4,
+          "gridY": 1
+        },
+        {
+          "tag": "shrimpy",
+          "gridX": 5,
+          "gridY": 2
+        }
+      ]
+    },
+    {
+      "id": 51,
+      "type": "template",
+      "viruses": [
+        {
+          "tag": "shrimpy",
+          "gridX": 3,
+          "gridY": 2
+        },
+        {
+          "tag": "shrimpy",
+          "gridX": 4,
+          "gridY": 1
+        },
+        {
+          "tag": "shrimpy",
+          "gridX": 5,
+          "gridY": 2
+        }
+      ],
+      "widgets": [
+        {
+          "widgetBaseId": 0,
+          "gridX": 3,
+          "gridY": 0,
+          "team": 5,
+          "health": 30
+        },
+        {
+          "widgetBaseId": 0,
+          "gridX": 2,
+          "gridY": 2,
+          "team": 5,
+          "health": 30
+        }
+      ]
+    },
+    {
+      "id": 52,
+      "viruses": [
+        {
+          "virusBaseId": 40,
+          "gridX": 3,
+          "gridY": 0
+        },
+        {
+          "virusBaseId": 31,
+          "gridX": 5,
+          "gridY": 0
+        }
+      ]
+    },
+    {
+      "id": 53,
+      "viruses": [
+        {
+          "virusBaseId": 1,
+          "gridX": 3,
+          "gridY": 0
+        },
+        {
+          "virusBaseId": 50,
+          "gridX": 5,
+          "gridY": 2
+        }
+      ]
+    },
+    {
+      "id": 60,
+      "type": "template",
+      "viruses": [
+        {
+          "tag": "spikey",
+          "gridX": 4,
+          "gridY": 0
+        },
+        {
+          "tag": "spikey",
+          "gridX": 3,
+          "gridY": 1
+        }
+      ]
+    },
+    {
+      "id": 61,
+      "type": "template",
+      "viruses": [
+        {
+          "tag": "spikey",
+          "gridX": 4,
+          "gridY": 0
+        },
+        {
+          "tag": "spikey",
+          "gridX": 3,
+          "gridY": 1
+        },
+        {
+          "tag": "spikey",
+          "gridX": 3,
+          "gridY": 1
+        }
+      ]
+    },
+    {
+      "id": 70,
+      "type": "template",
+      "viruses": [
+        {
+          "tag": "fishy",
+          "gridX": 3,
+          "gridY": 0
+        },
+        {
+          "tag": "fishy",
+          "gridX": 4,
+          "gridY": 2
+        }
+      ]
+    },
+    {
+      "id": 102,
+      "type": "template",
+      "viruses": [
+        {
+          "tag": "swordTurretWide",
+          "gridX": 3,
+          "gridY": 0
+        },
+        {
+          "tag": "swordTurretWide",
+          "gridX": 3,
+          "gridY": 2
+        },
+        {
+          "tag": "windBoxPull",
+          "gridX": 5,
+          "gridY": 1
+        }
+      ]
+    },
+    {
+      "id": 120,
+      "type": "template",
+      "viruses": [
+        {
+          "tag": "flamethrowerTurret",
+          "gridX": 3,
+          "gridY": 0
+        },
+        {
+          "tag": "spikey",
+          "gridX": 4,
+          "gridY": 1
+        }
+      ]
+    }
+  ]
+}

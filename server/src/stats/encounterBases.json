@@ -1,0 +1,305 @@
+{
+  "version": "0.0.1",
+  "data": [
+    {
+      "id": 0,
+      "viruses": [
+        {
+          "virusBaseId": 0,
+          "gridX": 3,
+          "gridY": 0
+        },
+        {
+          "virusBaseId": 0,
+          "gridX": 4,
+          "gridY": 1
+        },
+        {
+          "virusBaseId": 0,
+          "gridX": 5,
+          "gridY": 2
+        }
+      ]
+    },
+    {
+      "id": 1,
+      "viruses": [
+        {
+          "virusBaseId": 1,
+          "gridX": 3,
+          "gridY": 0
+        },
+        {
+          "virusBaseId": 10,
+          "gridX": 4,
+          "gridY": 1
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "viruses": [
+        {
+          "virusBaseId": 20,
+          "gridX": 5,
+          "gridY": 0
+        },{
+          "virusBaseId": 0,
+          "gridX": 4,
+          "gridY": 1
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "viruses": [
+        {
+          "virusBaseId": 20,
+          "gridX": 5,
+          "gridY": 0
+        },{
+          "virusBaseId": 20,
+          "gridX": 4,
+          "gridY": 1
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "viruses": [
+        {
+          "virusBaseId": 30,
+          "gridX": 5,
+          "gridY": 0
+        },
+        {
+          "virusBaseId": 10,
+          "gridX": 4,
+          "gridY": 1
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "viruses": [
+        {
+          "virusBaseId": 50,
+          "gridX": 4,
+          "gridY": 0
+        },
+        {
+          "virusBaseId": 50,
+          "gridX": 3,
+          "gridY": 1
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "viruses": [
+        {
+          "virusBaseId": 10,
+          "gridX": 5,
+          "gridY": 0
+        },
+        {
+          "virusBaseId": 10,
+          "gridX": 4,
+          "gridY": 1
+        }
+      ]
+    },
+    {
+      "id": 30,
+      "viruses": [
+        {
+          "virusBaseId": 60,
+          "gridX": 5,
+          "gridY": 0
+        },
+        {
+          "virusBaseId": 50,
+          "gridX": 4,
+          "gridY": 1
+        }
+      ]
+    },
+
+    {
+      "id": 50,
+      "viruses": [
+        {
+          "virusBaseId": 40,
+          "gridX": 3,
+          "gridY": 0
+        },
+        {
+          "virusBaseId": 40,
+          "gridX": 4,
+          "gridY": 1
+        },
+        {
+          "virusBaseId": 40,
+          "gridX": 5,
+          "gridY": 2
+        }
+      ]
+    },
+    {
+      "id": 51,
+      "viruses": [
+        {
+          "virusBaseId": 40,
+          "gridX": 3,
+          "gridY": 1
+        },
+        {
+          "virusBaseId": 40,
+          "gridX": 4,
+          "gridY": 1
+        },
+        {
+          "virusBaseId": 40,
+          "gridX": 5,
+          "gridY": 2
+        }
+      ],
+      "widgets": [
+        {
+          "widgetBaseId": 0,
+          "gridX": 3,
+          "gridY": 0,
+          "team": 5,
+          "health": 30
+        },
+        {
+          "widgetBaseId": 0,
+          "gridX": 2,
+          "gridY": 2,
+          "team": 5,
+          "health": 30
+        }
+      ]
+    },
+    {
+      "id": 52,
+      "viruses": [
+        {
+          "virusBaseId": 40,
+          "gridX": 3,
+          "gridY": 0
+        },
+        {
+          "virusBaseId": 31,
+          "gridX": 5,
+          "gridY": 0
+        }
+      ]
+    },
+    {
+      "id": 53,
+      "viruses": [
+        {
+          "virusBaseId": 1,
+          "gridX": 3,
+          "gridY": 0
+        },
+        {
+          "virusBaseId": 50,
+          "gridX": 5,
+          "gridY": 2
+        }
+      ]
+    },
+    {
+      "id": 100,
+      "viruses": [
+        {
+          "virusBaseId": 1,
+          "gridX": 3,
+          "gridY": 0
+        },
+        {
+          "virusBaseId": 1,
+          "gridX": 4,
+          "gridY": 1
+        },
+        {
+          "virusBaseId": 1,
+          "gridX": 5,
+          "gridY": 2
+        }
+      ]
+    },
+    {
+      "id": 101,
+      "viruses": [
+        {
+          "virusBaseId": 100,
+          "gridX": 3,
+          "gridY": 0
+        },
+        {
+          "virusBaseId": 1,
+          "gridX": 4,
+          "gridY": 1
+        }
+      ]
+    },
+    {
+      "id": 102,
+      "viruses": [
+        {
+          "virusBaseId": 51,
+          "gridX": 3,
+          "gridY": 0
+        },
+        {
+          "virusBaseId": 51,
+          "gridX": 4,
+          "gridY": 1
+        }
+      ]
+    },
+    {
+      "id": 110,
+      "viruses": [
+        {
+          "virusBaseId": 100,
+          "gridX": 3,
+          "gridY": 0
+        }
+      ]
+    },
+    {
+      "id": 120,
+      "viruses": [
+        {
+          "virusBaseId": 110,
+          "gridX": 3,
+          "gridY": 0
+        },
+        {
+          "virusBaseId": 51,
+          "gridX": 4,
+          "gridY": 1
+        }
+      ]
+    },
+    {
+      "id": 130,
+      "viruses": [
+        {
+          "virusBaseId": 70,
+          "gridX": 3,
+          "gridY": 0
+        },
+        {
+          "virusBaseId": 70,
+          "gridX": 4,
+          "gridY": 2
+        }
+      ]
+    }
+  ]
+}

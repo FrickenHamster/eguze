@@ -1,0 +1,18 @@
+{
+  "servingPort": 2548,
+  "servingHost": "http://localhost",
+  "serverHost": "ws://localhost:8945",
+  "statsLocation": "http://localhost:2548/stats",
+  "imageLocation": "/images",
+  "mockKuma": true,
+  "chooseMockKuma": false,
+  "logNet": true,
+  "autoAttachGame": true,
+  "logTick": false,
+  "autoConnect": true,
+  "invincible": true,
+  "connectionMode": "offline",
+  "startCustom": true,
+  "handCheck": false,
+  "customCheck": false
+}

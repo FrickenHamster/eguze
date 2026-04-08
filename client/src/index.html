@@ -1,0 +1,47 @@
+<!DOCTYPE HTML>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"/>
+    <title>Battle Network</title>
+</head>
+<body>
+
+<div style= "width: 100%; display: flex; height: calc(100vh - 4px); align-items: center; justify-content: center; flex-direction: column;
+/* If you want to implement it in very old browser-versions */
+-webkit-user-select: none; /* Chrome/Safari */
+-moz-user-select: none; /* Firefox */
+-ms-user-select: none; /* IE10+ */
+
+/* The rule below is not implemented in browsers yet */
+-o-user-select: none;
+
+/* The rule below is implemented in most browsers by now */
+user-select: none;
+">
+    <div id="game-container" style=""></div>
+    <div>
+        <div id="output-log" style="
+            width: 800px;
+            height: 160px;
+            resize: none;
+            border: solid 1px black;
+            margin-bottom: 5px;
+            overflow-y: scroll;
+            background-color: darkred;
+        "></div>
+        <div>
+            <input
+              id="chat-input"
+              maxlength="140"
+              style="width: 100%;"
+            />
+        </div>
+    </div>
+</div>
+
+<script src="/bundle.js"></script>
+
+</body>
+</html>
+
+

@@ -1,0 +1,14 @@
+{
+  "serverHost": "ws://bn-server.onrender.com",
+  "statsLocation": "/assets/eguze/stats",
+  "imageLocation": "/assets/eguze/images",
+  "autoAttachGame": false,
+  "mockKuma": false,
+  "logNet": true,
+  "logTick": false,
+  "autoConnect": true,
+  "quickCustom": false,
+  "startCustom": true,
+  "checkHand": true,
+  "customCheck": true
+}

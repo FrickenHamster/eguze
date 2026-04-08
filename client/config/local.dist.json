@@ -1,0 +1,15 @@
+{
+  "serverHost": "ws://localhost:7590",
+  "statsLocation": "/assets/eguze/stats",
+  "imageLocation": "/assets/eguze/images",
+  "autoAttachGame": false,
+  "mockKuma": false,
+  "logNet": true,
+  "logTick": false,
+  "autoConnect": true,
+  "handCheck": true,
+  "quickCustom": false,
+  "startCustom": true,
+  "checkHand": false,
+  "checkCustom": false
+}

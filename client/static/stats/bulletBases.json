@@ -1,0 +1,149 @@
+{
+  "version": "0.0.1",
+  "data": [
+    {
+      "id": 0,
+      "name": "Shockwave",
+      "sprite": "karaage-kun",
+      "type": "shockwave",
+      "constantHit": true
+    },
+    {
+      "id": 1,
+      "name": "Zapring",
+      "type": "bullet",
+      "speed": 40,
+      "sprite": "nanachiki",
+      "constantHit": true,
+      "oneHit": true
+    },
+    {
+      "id": 11,
+      "name": "Flame Blast",
+      "type": "bullet",
+      "speed": 14,
+      "sprite": "nanachiki",
+      "constantHit": true,
+      "oneHit": true
+    },
+    {
+      "id": 12,
+      "name": "Spike",
+      "type": "bullet",
+      "speed": 30,
+      "sprite": "nanachiki",
+      "constantHit": true,
+      "oneHit": true
+    },
+    {
+      "id": 2,
+      "name": "Spike",
+      "type": "delaySingle",
+      "triggerDelay": 15
+    },
+    {
+      "id": 20,
+      "name": "Suppressing Fire",
+      "type": "delaySingle",
+      "triggerDelay": 7
+    },
+    {
+      "id": 21,
+      "name": "Line Shot",
+      "type": "delaySingle",
+      "triggerDelay": 2
+    },
+    {
+      "id": 3,
+      "name": "Bomb",
+      "type": "bomb",
+      "speed": 20
+    },
+    {
+      "id": 30,
+      "name": "Cross Bomb",
+      "type": "bomb",
+      "hitPattern": "cross",
+      "speed": 20
+    },
+    {
+      "id": 4,
+      "name": "Boomerang",
+      "type": "boomer",
+      "speed": 50,
+      "constantHit": true
+    },
+    {
+      "id": 5,
+      "name": "Blast",
+      "type": "blast",
+      "constantHit": true
+    },
+    {
+      "id": 60,
+      "name": "Ball",
+      "type": "ball",
+      "speed": 14
+    },
+    {
+      "id": 70,
+      "name": "Bubble",
+      "type": "bubble",
+      "moveDelay": 8,
+      "constantHit": true,
+      "dieAfterHit": true
+    },
+    {
+      "id": 80,
+      "name": "Torpedo",
+      "type": "seeker",
+      "moveDelay": 18,
+      "constantHit": true,
+      "oneHit": true,
+      "dieAfterHit": true
+    },
+    {
+      "id": 90,
+      "name": "Delay Missile",
+      "type": "delayBullet",
+      "speed": 18,
+      "delayTime": 30,
+      "moveDelay": 18,
+      "constantHit": true,
+      "oneHit": true,
+      "dieAfterHit": true
+    },
+    {
+      "id": 100,
+      "name": "Tornado",
+      "type": "tornado",
+      "hitInstances": 4,
+      "instanceDelay": 2
+    },
+    {
+      "id": 110,
+      "name": "FlameThrower",
+      "type": "flame",
+      "lifeTime": 16,
+      "constantHit": true
+    },
+    {
+      "id": 200,
+      "name": "Snare",
+      "type": "snare",
+      "lifeTime": 150,
+      "constantHit": true,
+      "oneHit": true,
+      "dieAfterHit": true
+    },
+    {
+      "id": 300,
+      "name": "Guts Punch",
+      "type": "bullet",
+      "speed": 26,
+      "sprite": "nanachiki",
+      "constantHit": true,
+      "oneHit": true
+    }
+  ]
+}

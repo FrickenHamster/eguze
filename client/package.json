@@ -1,0 +1,59 @@
+{
+  "name": "eguze-client",
+  "version": "0.0.1",
+  "main": "index.js",
+  "dependencies": {
+    "@babel/core": "^7.24.3",
+    "@babel/preset-env": "^7.24.3",
+    "babel-loader": "^9.1.3",
+    "collisions": "^2.0.13",
+    "css-loader": "^6.8.1",
+    "express": "^4.18.2",
+    "normalize.css": "^8.0.1",
+    "open": "^9.1.0",
+    "pathfinding": "^0.4.18",
+    "pixi.js": "^7.3.2",
+    "prando": "^6.0.1",
+    "style-loader": "^3.3.3",
+    "webpack": "^5.91.0",
+    "webpack-dev-middleware": "^7.1.1",
+    "webpack-dev-server": "^5.0.4"
+  },
+  "devDependencies": {
+    "@babel/eslint-parser": "^7.22.11",
+    "@babel/plugin-syntax-import-attributes": "^7.22.5",
+    "@webpack-cli/generators": "^3.0.7",
+    "cross-env": "^7.0.3",
+    "eslint": "^8.57.0",
+    "eslint-config-prettier": "^9.0.0",
+    "eslint-plugin-prettier": "^5.0.0",
+    "prettier": "^3.0.3",
+    "webpack-cli": "^5.1.4"
+  },
+  "scripts": {
+    "dev": "cross-env NODE_ENV=development MODE=online node dev",
+    "dev.boss": "cross-env NODE_ENV=devOffline MODE=boss node dev",
+    "dev.virus": "cross-env NODE_ENV=devOffline MODE=virus node dev",
+    "dev.rogue": "cross-env NODE_ENV=devOffline MODE=rogue node dev",
+    "build.local": "cross-env NODE_ENV=local webpack --config webpack.localdist.js",
+    "build.prod": "cross-env NODE_ENV=prod webpack --config webpack.prod.js",
+    "alpha": "cross-env NODE_ENV=alpha node dev",
+    "lint": "eslint ./**/*.js",
+    "lint.fix": "eslint --fix ./**/*.js",
+    "lint.mac": "eslint './**/*.js'",
+    "lint.mac.fix": "yarn lint.mac --fix"
+  },
+  "imports": {
+    "#config/*": "./config/*.js",
+    "#config": "./config/index.js",
+    "#net/*": "./src/net/*.js",
+    "#net": "./src/net/index.js",
+    "#theme/*": "./src/theme"
+  },
+  "resolutions": {
+    "strip-ansi": "6.0.1"
+  },
+  "author": "",
+  "license": "ISC",
+  "type": "module"
+}

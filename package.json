@@ -1,0 +1,17 @@
+{
+  "private": true,
+  "workspaces": [
+    "common",
+    "server",
+    "client",
+    "engine"
+  ],
+  "scripts": {
+    "dev": "concurrently \"yarn workspace eguze-server dev\" \"yarn workspace eguze-client dev\"",
+    "lint": "concurrently \"yarn workspace eguze-server lint\" \"yarn workspace eguze-client lint\" \"yarn workspace eguze-engine lint\" \"yarn workspace eguze-common lint\"",
+    "lint.fix": "concurrently \"yarn workspace eguze-server lint.fix\" \"yarn workspace eguze-client lint.fix\" \"yarn workspace eguze-engine lint.fix\" \"yarn workspace eguze-common lint.fix\""
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}
