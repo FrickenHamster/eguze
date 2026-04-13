@@ -10,8 +10,8 @@ import { loadStats } from '../StatLoader.js';
 import PlayerManager from './client/PlayerManager.js';
 import { ChatManager } from './chat/ChatManager.js';
 import FolderBuilder from './library/FolderBuilder.js';
-import RogueMode from './modes/RogueMode.js';
-import RoguePage from './modes/RoguePage.js';
+import RogueModeV2 from './modes/rogue/RogueModeV2.js';
+import RoguePageV2 from './modes/rogue/RoguePageV2.js';
 import { ToastManager } from './ui/ToastManager.js';
 
 const config = getConfig();
@@ -45,8 +45,8 @@ export default class GameManager {
       key,
     };
 
-    this.rogueMode = new RogueMode(this);
-    this.roguePage = new RoguePage(this, this.app.stage);
+    this.rogueMode = new RogueModeV2(this);
+    this.roguePage = new RoguePageV2(this, this.app.stage);
 
     console.log('modbobo', mode);
 
@@ -104,7 +104,7 @@ export default class GameManager {
     await this.initGame();
     switch (mode) {
       case 'rogue':
-        this.rogueMode.startMode(this.roguePage);
+        this.rogueMode.startMode();
         this.showRogue();
         break;
       case 'online':
@@ -284,7 +284,7 @@ export default class GameManager {
 
   showRogue() {
     this.hideAllModes();
-    this.roguePage.showRogueMode(this.rogueMode);
+    this.roguePage.showRogueMode();
 
     this.state = 'rogue';
   }

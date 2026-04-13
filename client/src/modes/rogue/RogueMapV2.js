@@ -1,23 +1,43 @@
 import Prando from 'prando';
+import { getBossOptions, getRandomEncounterBase } from 'eguze-engine';
+import { weightedRandom } from 'eguze-engine/utils/random.js';
+
+const REWARD_OPTIONS = [
+  {
+    value: 'chip',
+    weight: 15,
+  },
+  /*{
+    value: 'stat',
+    weight: 6,
+  },*/
+  {
+    value: 'equip',
+    weight: 10,
+  },
+  {
+    value: 'mystery',
+    weight: 0,
+  },
+];
 
 export default class RogueMapV2 {
   constructor() {
+    this.width = 50;
+    this.height = 60;
     this.nodes = [];
     this.edges = [];
-    this.map = []; // The 2D grid overlay
+    this.grid = []; // The 2D grid overlay
     this.nodeDistance = 10;
   }
 
   generate(seed) {
     this.rand = new Prando(seed);
-
-    this.width = 50;
-    this.height = 60;
     this.nodes = [];
     this.edges = [];
-    this.map = [];
+    this.grid = [];
     for (let y = 0; y < this.height; y++) {
-      this.map[y] = Array(this.width).fill(null);
+      this.grid[y] = Array(this.width).fill(null);
     }
     this.nodeCounter = 0;
 
@@ -178,6 +198,9 @@ export default class RogueMapV2 {
     this.debugLogSkeleton(seed);
 
     this.populateGrid();
+
+    this.pruneUnreachable();
+
     this.generatePOIs();
 
     this.debugLog(seed);
@@ -195,7 +218,7 @@ export default class RogueMapV2 {
   }
 
   generatePOIs() {
-    const poiDistanceThresholdSq = 4 * 4; // Min distance between POIs
+    const poiDistanceThresholdSq = 2 * 2; // Min distance between POIs
     const placedPois = [];
 
     const startNode = this.nodes.find(n => n.type === 'start');
@@ -203,7 +226,7 @@ export default class RogueMapV2 {
 
     for (let y = 0; y < this.height; y++) {
       for (let x = 0; x < this.width; x++) {
-        const cell = this.map[y][x];
+        const cell = this.getCell(x, y);
         if (!cell) continue;
 
         // 1. Roll for Hidden State (on all traversable cells)
@@ -234,13 +257,32 @@ export default class RogueMapV2 {
 
         if (this.rand.next() < poiChance) {
           // Check min distance to other POIs
-          const tooClose = placedPois.some(
-            p =>
-              Math.pow(p.x - x, 2) + Math.pow(p.y - y, 2) <
-              poiDistanceThresholdSq,
-          );
+          // const tooClose = placedPois.some(
+          //   p =>
+          //     Math.pow(p.x - x, 2) + Math.pow(p.y - y, 2) <
+          //     poiDistanceThresholdSq,
+          // );
+          const tooClose = false;
           if (!tooClose) {
             cell.type = this._getRandomPoiType();
+            switch (cell.type) {
+              case 'virusBattle':
+                const reward = weightedRandom(REWARD_OPTIONS);
+
+                const encounterBase = getRandomEncounterBase();
+                cell.encounterBaseId = encounterBase.id;
+
+                const zennyPrize =
+                  50 +
+                  Math.ceil(encounterBase.powerLevel) +
+                  Math.ceil(Math.random() * encounterBase.powerLevel * 2);
+                cell.reward = reward;
+                cell.zennyPrize = zennyPrize;
+                break;
+              case 'boss': {
+                cell.bossBaseId = weightedRandom(getBossOptions(0, 200));
+              }
+            }
             placedPois.push({ x, y });
           }
         }
@@ -291,15 +333,36 @@ export default class RogueMapV2 {
       curX += xx;
       curY = stepY;
 
-      const thickness = this.rand.nextInt(2, 4);
+      const thickness = Math.max(1, this.rand.nextInt(1, 5) - 2);
       const offset = Math.floor(thickness / 2);
 
       for (let tx = -offset; tx < -offset + thickness; tx++) {
         const rx = Math.max(0, Math.min(this.width - 1, curX + tx));
         const ry = Math.max(0, Math.min(this.height - 1, curY));
 
-        if (!this.map[ry][rx]) {
-          this.map[ry][rx] = { type: 'open', hidden: false };
+        if (!this.grid[ry][rx]) {
+          this.grid[ry][rx] = { type: 'open', hidden: false, x: rx, y: ry };
+        }
+      }
+    }
+  }
+
+  pruneUnreachable() {
+    for (let i = 0; i < this.width; i++) {
+      if (i === this.startX) {
+        this.grid[0][i] = { type: 'open', hidden: false, x: i, y: 0 };
+      } else {
+        this.grid[0][i] = null;
+      }
+    }
+
+    for (let y = 1; y < this.height; y++) {
+      outer: for (let x = 0; x < this.width; x++) {
+        if (this.grid[y][x]) {
+          for (let px = x - 1; px <= x + 1; px++) {
+            if (this.grid[y - 1][px]) continue outer;
+          }
+          this.grid[y][x] = null;
         }
       }
     }
@@ -316,6 +379,15 @@ export default class RogueMapV2 {
     return this.nodes.find(
       n => Math.abs(n.x - x) <= radius && Math.abs(n.y - y) <= radius,
     );
+  }
+
+  getRow(y) {
+    return this.grid[y];
+  }
+
+  getCell(x, y) {
+    if (y < 0 || y >= this.height || x < 0 || x >= this.width) return null;
+    return this.grid[y][x];
   }
 
   _addEdge(from, to) {
@@ -488,7 +560,7 @@ export default class RogueMapV2 {
     // Draw Grid Cells (The "Real Map")
     for (let y = 0; y < this.height; y++) {
       for (let x = 0; x < this.width; x++) {
-        const cell = this.map[y][x];
+        const cell = this.grid[y][x];
         if (!cell) continue;
 
         if (cell.type === 'start')
@@ -531,4 +603,38 @@ export default class RogueMapV2 {
 
     return canvas.toDataURL();
   }
+}
+
+export function getRowIslands(map, y) {
+  if (y < 0 || y >= map.height) return [];
+  const row = map.getRow(y);
+  const islands = [];
+  let currentIsland = null;
+  for (let x = 0; x < map.width; x++) {
+    const cell = row[x];
+    if (cell) {
+      if (
+        !currentIsland ||
+        cell.type !== currentIsland.type ||
+        cell.hidden !== currentIsland.hidden
+      ) {
+        currentIsland = {
+          xStart: x,
+          xEnd: x,
+          type: cell.type,
+          hidden: cell.hidden,
+        };
+        islands.push(currentIsland);
+      } else {
+        currentIsland.xEnd = x;
+      }
+    } else {
+      currentIsland = null;
+    }
+  }
+  // Add avgX
+  islands.forEach(island => {
+    island.x = (island.xStart + island.xEnd) / 2;
+  });
+  return islands;
 }

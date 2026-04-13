@@ -193,7 +193,6 @@ export default class Client {
             json.entityId
           ];
 
-        console.log('got heal', entity, entity.id);
         entity.setHealth(json.health);
         break;
       }
