@@ -1,4 +1,4 @@
-import { Container } from 'pixi.js';
+import { Container, Text, TextStyle } from 'pixi.js';
 import RewardOption from '../RewardOption.js';
 import NaviDetailsPanel from '../NaviDetailsPanel.js';
 import BoboButton from '../BoboButton.js';
@@ -12,7 +12,7 @@ export default class RoguePageV2 {
     this.container = new Container();
     this.layer.addChildAt(this.container);
 
-    this.mapView = new RogueMapView(this.container, { x: 0, y: 400 });
+    this.mapView = new RogueMapView(this.container, { x: 0, y: 320 });
 
     this.libraryButton = new BoboButton(this.container);
     this.libraryButton.show({
@@ -46,23 +46,29 @@ export default class RoguePageV2 {
 
     this.shopPanel = new ShopPanel(this, this.container, { x: 20, y: 20 });
 
+    this.debugText = new Text(
+      '',
+      new TextStyle({
+        fill: '#ffffff',
+        fontSize: 16,
+        fontWeight: 'bold',
+        dropShadow: true,
+        dropShadowColor: '#000000',
+        dropShadowBlur: 4,
+        dropShadowDistance: 2,
+      }),
+    );
+    this.debugText.position.set(700, 10);
+    this.container.addChild(this.debugText);
+
     this.container.visible = false;
   }
 
-  showTurn(rows) {
-    this.hideContainers();
-    this.resetActiveButtons();
+  updatePosition(playerX, playerY) {
+    this.mapView.updateRows(playerX, playerY);
+    this.resetMapButtons();
 
-    this.mapView.showMap(this.rogueMode, rows);
-    this.activeButtons = [...this.mapView.getActiveNodes(), this.libraryButton];
-
-    if (this.activeButtons.length > 0) {
-      this.currentButtonInd = 0;
-      this.currentButton = this.activeButtons[0];
-      this.currentButton.highlight?.();
-    }
-
-    this.mapView.checkMovableCards(this.rogueMode.playerX);
+    this.debugText.text = `Pos: (${playerX}, ${playerY})`;
   }
 
   get rogueMode() {
@@ -72,6 +78,24 @@ export default class RoguePageV2 {
   showRogueMode() {
     this.naviDetailsPanel.show(this.rogueMode);
     this.container.visible = true;
+  }
+
+  showMap() {
+    this.hideContainers();
+    this.mapView.show();
+    this.resetMapButtons();
+  }
+
+  resetMapButtons() {
+    this.resetActiveButtons();
+
+    this.activeButtons = [...this.mapView.movableCards, this.libraryButton];
+
+    if (this.activeButtons.length > 0) {
+      this.currentButtonInd = 0;
+      this.currentButton = this.activeButtons[0];
+      this.currentButton.highlight?.();
+    }
   }
 
   showRewards(options) {

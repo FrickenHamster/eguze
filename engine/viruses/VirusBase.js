@@ -19,7 +19,7 @@ export default class VirusBase {
     this.bulletBaseId = stats.bulletBaseId;
     this.hitPattern = stats.hitPattern;
 
-    this.effects = stats.effects;
+    this.effects = stats.effects || [];
 
     this.tileEffects = stats.tileEffects;
 

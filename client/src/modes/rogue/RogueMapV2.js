@@ -226,7 +226,7 @@ export default class RogueMapV2 {
 
     for (let y = 0; y < this.height; y++) {
       for (let x = 0; x < this.width; x++) {
-        const cell = this.getCell(x, y);
+        const cell = this.getNode(x, y);
         if (!cell) continue;
 
         // 1. Roll for Hidden State (on all traversable cells)
@@ -385,7 +385,7 @@ export default class RogueMapV2 {
     return this.grid[y];
   }
 
-  getCell(x, y) {
+  getNode(x, y) {
     if (y < 0 || y >= this.height || x < 0 || x >= this.width) return null;
     return this.grid[y][x];
   }
@@ -603,38 +603,4 @@ export default class RogueMapV2 {
 
     return canvas.toDataURL();
   }
-}
-
-export function getRowIslands(map, y) {
-  if (y < 0 || y >= map.height) return [];
-  const row = map.getRow(y);
-  const islands = [];
-  let currentIsland = null;
-  for (let x = 0; x < map.width; x++) {
-    const cell = row[x];
-    if (cell) {
-      if (
-        !currentIsland ||
-        cell.type !== currentIsland.type ||
-        cell.hidden !== currentIsland.hidden
-      ) {
-        currentIsland = {
-          xStart: x,
-          xEnd: x,
-          type: cell.type,
-          hidden: cell.hidden,
-        };
-        islands.push(currentIsland);
-      } else {
-        currentIsland.xEnd = x;
-      }
-    } else {
-      currentIsland = null;
-    }
-  }
-  // Add avgX
-  islands.forEach(island => {
-    island.x = (island.xStart + island.xEnd) / 2;
-  });
-  return islands;
 }

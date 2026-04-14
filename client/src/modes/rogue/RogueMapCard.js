@@ -44,26 +44,27 @@ export default class RogueMapCard {
     });
   }
 
-  showMapOption({ option, onClick, isReachable }) {
-    if (!option) {
+  showMapNode({ node, onClick, isReachable }) {
+    this.node = node;
+
+    if (!node) {
       this.hide();
       return;
     }
-    this.option = option;
-    this.container.position.x = option.x * 180;
+    this.container.position.x = node.x * 180;
 
     // Reset tint/scale in case coming from pool
     this.background.tint = 0xffffff;
     this.iconSprite.scale.set(0.6);
     this.background.scale.set(1.0);
 
-    if (option.hidden) {
+    if (node.hidden) {
       this.iconSprite.texture = Assets.get('question-mark-icon');
       this.nameText.text = 'Mystery';
     } else {
-      switch (option.type) {
+      switch (node.type) {
         case 'virusBattle': {
-          const encounterBase = getEncounterBase(option.encounterBaseId);
+          const encounterBase = getEncounterBase(node.encounterBaseId);
           this.nameText.text = `Lv.${encounterBase.powerLevel}`;
           this.iconSprite.texture = Assets.get('skull-icon');
           this.background.tint = 0xffa07a; // Light Salmon for virus
@@ -91,7 +92,7 @@ export default class RogueMapCard {
           break;
         }
         default: {
-          this.nameText.text = option.type;
+          this.nameText.text = node.type;
           this.iconSprite.texture = null;
           break;
         }
