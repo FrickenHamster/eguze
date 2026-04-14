@@ -15,6 +15,8 @@ import RogueShop from './rogue/RogueShop.js';
 import NaviGear from '../navis/NaviGear.js';
 import { getEquipBase, getEquipBaseOptions } from '../equips/EquipBase.js';
 
+import RogueMap from './rogue/RogueMapV2.js';
+
 const TURN_OPTIONS = [
   {
     value: 'virusBattle',
@@ -77,6 +79,9 @@ export default class RogueMode {
     this.roguePage = roguePage;
     this.folder = new ChipInv();
     this.folder.setChips(WEAK_FOLDER);
+
+    this.map = new RogueMap();
+    this.map.generate();
 
     this.extras = new ChipInv();
 

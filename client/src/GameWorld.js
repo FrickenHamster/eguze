@@ -23,8 +23,6 @@ export default class GameWorld {
     this.gameManager = gameManager;
     this.layer = layer;
 
-    console.log('huh', BNEngine);
-
     this.bnEngine = new BNEngine(
       {
         TILE_WIDTH,

@@ -104,7 +104,6 @@ const addTemplate = template => {
 };
 
 export const getEncounterBase = id => {
-  console.log('huhbobo', id, encounterBaseMap);
   return encounterBaseMap[id];
 };
 
