@@ -2,6 +2,12 @@ import Prando from 'prando';
 import { getBossOptions, getRandomEncounterBase } from 'eguze-engine';
 import { weightedRandom } from 'eguze-engine/utils/random.js';
 
+const THICKNESS_OPTIONS = [
+  { value: 1, weight: 4 },
+  { value: 2, weight: 5 },
+  { value: 3, weight: 2 },
+];
+
 const REWARD_OPTIONS = [
   {
     value: 'chip',
@@ -24,7 +30,7 @@ const REWARD_OPTIONS = [
 export default class RogueMapV2 {
   constructor() {
     this.width = 50;
-    this.height = 60;
+    this.height = 20;
     this.nodes = [];
     this.edges = [];
     this.grid = []; // The 2D grid overlay
@@ -333,7 +339,7 @@ export default class RogueMapV2 {
       curX += xx;
       curY = stepY;
 
-      const thickness = Math.max(1, this.rand.nextInt(1, 5) - 2);
+      const thickness = this._seededWeightedRandom(THICKNESS_OPTIONS);
       const offset = Math.floor(thickness / 2);
 
       for (let tx = -offset; tx < -offset + thickness; tx++) {
@@ -348,6 +354,7 @@ export default class RogueMapV2 {
   }
 
   pruneUnreachable() {
+    // Top-down: remove cells with no parent above
     for (let i = 0; i < this.width; i++) {
       if (i === this.startX) {
         this.grid[0][i] = { type: 'open', hidden: false, x: i, y: 0 };
@@ -362,6 +369,26 @@ export default class RogueMapV2 {
           for (let px = x - 1; px <= x + 1; px++) {
             if (this.grid[y - 1][px]) continue outer;
           }
+          this.grid[y][x] = null;
+        }
+      }
+    }
+
+    // Bottom-up: remove dead-end cells with no children below
+    for (let y = this.height - 2; y >= 0; y--) {
+      for (let x = 0; x < this.width; x++) {
+        if (!this.grid[y][x]) continue;
+
+        let hasChild = false;
+        for (let dx = -1; dx <= 1; dx++) {
+          const nx = x + dx;
+          if (nx >= 0 && nx < this.width && this.grid[y + 1][nx]) {
+            hasChild = true;
+            break;
+          }
+        }
+
+        if (!hasChild) {
           this.grid[y][x] = null;
         }
       }
@@ -388,6 +415,16 @@ export default class RogueMapV2 {
   getNode(x, y) {
     if (y < 0 || y >= this.height || x < 0 || x >= this.width) return null;
     return this.grid[y][x];
+  }
+
+  _seededWeightedRandom(options) {
+    const total = options.reduce((sum, o) => sum + o.weight, 0);
+    let roll = this.rand.next() * total;
+    for (const option of options) {
+      roll -= option.weight;
+      if (roll < 0) return option.value;
+    }
+    return options[options.length - 1].value;
   }
 
   _addEdge(from, to) {

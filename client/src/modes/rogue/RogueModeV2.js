@@ -233,7 +233,7 @@ export default class RogueModeV2 {
   }
 
   finishShopping() {
-    this.roguePage.showMap()
+    this.roguePage.showMap();
   }
 
   battleWon(naviData) {
